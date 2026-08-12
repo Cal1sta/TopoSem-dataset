@@ -1,0 +1,520 @@
+If HVAC_Conf_1C enters OFF mode, then VAV_Conf_1C sets damper position to 15 percent.
+Window_Contact_Office_2D open means minimum air=>Window_Contact_Office_2D:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+If HVAC_Conf_1C enters COOL mode, then VAV_Conf_1C sets damper position to 75 percent.
+If Rain_Sensor indicates weather or window conditions requiring blind adjustment, then Automatic_Blinds_Lobby_1 sets position to the safe preset.
+Lights_Hallway_1 relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Hallway_1:brightness:=:25
+If Temp_Server_Room rises above 28 degC, then Server_Shutdown_Script executes.
+Window_Sensor_Office_1B open means minimum air=>Window_Sensor_Office_1B:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Sprinkler_Flow_Office_1A drives Alarm_Fire_Main=>Sprinkler_Flow_Office_1A:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+Window_Contact_Conf_2F adjusts Blinds_Conf_2F=>Window_Contact_Conf_2F:status:=:ACTIVE=>Blinds_Conf_2F:position:=:SAFE_PRESET
+Camera_Main_Entrance nudges Lights_Main_Entrance=>Camera_Main_Entrance:event:=:TRUE=>Lights_Main_Entrance:state:=:ON
+If Window_Contact_Office_1A is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+Ambient_Light_Sensor_Exterior nudges Exterior_Pathway_Lights=>Ambient_Light_Sensor_Exterior:event:=:TRUE=>Exterior_Pathway_Lights:state:=:ON
+Alarm_Fire_Main drives Door_Lock_Main=>Alarm_Fire_Main:active_state:=:TRUE=>Door_Lock_Main:emergency_state:=:ACTIVE
+If Water_Leak_Sensor reports the configured fault or emergency condition, then Sump_Pump executes the linked mitigation action.
+If Alarm_Fire_Main is active, then Door_Lock_Server_Room moves to its emergency response state.
+If Alarm_Fire_Main is active, then Door_Lock_Main moves to its emergency response state.
+Window_Contact_Office_2A open means minimum air=>Window_Contact_Office_2A:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Camera_Lobby_2 nudges Lights_Lobby_2=>Camera_Lobby_2:event:=:TRUE=>Lights_Lobby_2:state:=:ON
+If Alarm_Fire_Main is active, then Elevator_Lobby_1 moves to its emergency response state.
+Security_Alarm_Main to Siren_Lobby_1=>Security_Alarm_Main:event:=:TRUE=>Siren_Lobby_1:state:=:ACTIVE
+If Camera_Main_Entrance reports the configured lighting trigger, then Lights_Main_Entrance turns on.
+Camera_Hallway_1 nudges Lights_Hallway_1=>Camera_Hallway_1:event:=:TRUE=>Lights_Hallway_1:state:=:ON
+Sprinkler_Flow_Server_Room drives Alarm_Fire_Main=>Sprinkler_Flow_Server_Room:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+Window_Contact_Office_1B open means minimum air=>Window_Contact_Office_1B:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Conf_2F sets brightness to 90 percent.
+Exterior_Pathway_Lights relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Exterior_Pathway_Lights:brightness:=:25
+If Window_Contact_Office_2C is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_1A sets brightness to 25 percent.
+Lights_Hallway_2 relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Hallway_2:brightness:=:25
+If Alarm_Fire_Main is active, then Control_Room_Display moves to its emergency response state.
+Lights_Control_Room follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Control_Room:brightness:=:90
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Lobby_1 sets brightness to 90 percent.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Lobby_2 sets brightness to 90 percent.
+If Time_Mode_Controller enters WORK_HOURS mode, then Exterior_Pathway_Lights sets brightness to 90 percent.
+If CO2_Lobby_1 exceeds 900 ppm, then VAV_Lobby_1 increases airflow.
+Lights_Mechanical_Room relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Mechanical_Room:brightness:=:25
+CO2_Lobby_2 makes Fresh_Air_Damper react=>CO2_Lobby_2:status:=:TRIGGERED=>Fresh_Air_Damper:state:=:RESPONSE
+If Sump_Pump reports the configured fault or emergency condition, then Backup_Pump executes the linked mitigation action.
+Access_Control_Panel to Security_Alarm_Main=>Access_Control_Panel:event:=:TRUE=>Security_Alarm_Main:state:=:ACTIVE
+IF Alarm_Fire_Main == active, THEN activate Siren_Lobby_1 as the lobby strobe light.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Conf_2E sets brightness to 90 percent.
+If Emergency_Generator reports the configured fault or emergency condition, then Mechanical_Room_Exhaust_Fan executes the linked mitigation action.
+Humidity_Server_Room makes Humidifier_Server_Room react=>Humidity_Server_Room:status:=:TRIGGERED=>Humidifier_Server_Room:state:=:RESPONSE
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Control_Room sets brightness to 25 percent.
+If Door_Lock_Office_1B is unlocked by valid access, then Lights_Office_1B sets brightness to 100 percent.
+Outdoor_Temp makes HVAC_Chiller react=>Outdoor_Temp:status:=:TRIGGERED=>HVAC_Chiller:state:=:RESPONSE
+If Water_Leak_Sensor reports the configured fault or emergency condition, then Main_Water_Valve_Lobby executes the linked mitigation action.
+If Window_Contact_Office_1B is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+If Outdoor_Temp drops below 5 degC, then Heat_Building activates heating.
+If Window_Contact_Conf_2E indicates weather or window conditions requiring blind adjustment, then Blinds_Conf_2E sets position to the safe preset.
+If Window_Contact_Conf_2E is OPEN during cooling mode, then VAV_Conf_2E sets damper position to 20 percent.
+If Alarm_Fire_Main is active, then Lights_Hallway_2 moves to its emergency response state.
+If Wind_Speed indicates weather or window conditions requiring blind adjustment, then All_Blinds_Conf_2E sets position to the safe preset.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Mechanical_Room sets brightness to 90 percent.
+If Temp_Server_Room rises above 24 degC, then Dedicated_Cooling_System sets load to 100 percent.
+If Battery_Status reports the configured fault or emergency condition, then Control_Room_Display executes the linked mitigation action.
+If Water_Leak_Pantry_L2 reports the configured fault or emergency condition, then Alarm_Hallway_2 executes the linked mitigation action.
+IF Alarm_Fire_Main == Active, THEN unlock Door_Lock_Main as the emergency door release for Main Entrance egress.
+If Power_Main_Failure reports the configured fault or emergency condition, then Emergency_Generator executes the linked mitigation action.
+If UPS_Battery reports the configured fault or emergency condition, then Server_Shutdown_Script executes the linked mitigation action.
+If Camera_Lobby_1 reports the configured lighting trigger, then Lights_Lobby_1 turns on.
+If Outdoor_Temp drops below 12 degC, then HVAC_Chiller turns off.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Mechanical_Room sets brightness to 25 percent.
+Window_Sensor_Office_1A open means minimum air=>Window_Sensor_Office_1A:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+If Door_Lock_Main is unlocked by valid access, then Lights_Main_Entrance sets brightness to 100 percent.
+If Time_Mode_Controller enters WORK_HOURS mode during WINTER, then Heat_Building activates heating control.
+Wind_Speed adjusts All_Blinds_Conf_2E=>Wind_Speed:status:=:ACTIVE=>All_Blinds_Conf_2E:position:=:SAFE_PRESET
+If Camera_Hallway_1 reports the configured lighting trigger, then Lights_Hallway_1 turns on.
+Lights_Main_Entrance follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Main_Entrance:brightness:=:90
+If Ambient_Light reports the configured lighting trigger, then Lights_Lobby_1 turns on.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_1A sets brightness to 90 percent.
+If Access_Control_Panel reports the configured access-control condition, then Security_Alarm_Main executes the linked access response.
+Exterior_Pathway_Lights follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Exterior_Pathway_Lights:brightness:=:90
+If Alarm_Fire_Main is active, then Siren_Lobby_1 moves to its emergency response state.
+If Time_Mode_Controller enters WORK_HOURS mode, then Exterior_Canopy_Lights sets brightness to 90 percent.
+Lights_Lobby_1 follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Lobby_1:brightness:=:90
+If Window_Contact_Office_2B is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+If Door_Lock_Office_1A is unlocked by valid access, then Lights_Office_1A sets brightness to 100 percent.
+Alarm_Fire_Main drives Siren_Lobby_1=>Alarm_Fire_Main:active_state:=:TRUE=>Siren_Lobby_1:emergency_state:=:ACTIVE
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Conf_1C sets brightness to 90 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Hallway_2 sets brightness to 25 percent.
+Lights_Office_1A follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Office_1A:brightness:=:90
+Lights_Main_Entrance relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Main_Entrance:brightness:=:25
+If Alarm_Fire_Main is active, then Fire_Doors_Lobby_2 moves to its emergency response state.
+If Outdoor_Temp rises above 30 degC, then HVAC_Chiller turns on.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_2D sets brightness to 25 percent.
+If Door_Lock_Office_2A is unlocked by valid access, then Lights_Office_2A sets brightness to 100 percent.
+If Window_Sensor_Office_1B is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+Lights_Conf_2E relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Conf_2E:brightness:=:25
+Lights_Conf_2F follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Conf_2F:brightness:=:90
+Ambient_Light_Sensor_Exterior nudges Exterior_Canopy_Lights=>Ambient_Light_Sensor_Exterior:event:=:TRUE=>Exterior_Canopy_Lights:state:=:ON
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Main_Entrance sets brightness to 90 percent.
+Exterior_Canopy_Lights follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Exterior_Canopy_Lights:brightness:=:90
+Lights_Office_1A relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_1A:brightness:=:25
+HVAC_Conf_1C makes VAV_Conf_1C react=>HVAC_Conf_1C:status:=:TRIGGERED=>VAV_Conf_1C:state:=:RESPONSE
+Filter_Status makes Control_Room_Display react=>Filter_Status:status:=:TRIGGERED=>Control_Room_Display:state:=:RESPONSE
+If Wind_Speed indicates weather or window conditions requiring blind adjustment, then All_Blinds_Conf_2F sets position to the safe preset.
+Lights_Conf_1C relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Conf_1C:brightness:=:25
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Server_Room sets brightness to 90 percent.
+If Filter_Status reports DIRTY, then Control_Room_Display shows an HVAC maintenance alert.
+Wind_Speed adjusts Automatic_Blinds_Lobby_1=>Wind_Speed:status:=:ACTIVE=>Automatic_Blinds_Lobby_1:position:=:SAFE_PRESET
+Camera_Hallway_1 to Alarm_Security_Global=>Camera_Hallway_1:event:=:TRUE=>Alarm_Security_Global:state:=:ACTIVE
+If Window_Contact_Conf_2F is OPEN during cooling mode, then VAV_Conf_2F sets damper position to 20 percent.
+If Access_Control_Panel reports the configured access-control condition, then Door_Lock_Main executes the linked access response.
+Sprinkler_Flow_Office_2A drives Alarm_Fire_Main=>Sprinkler_Flow_Office_2A:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+If Camera_Control_Room reports the configured lighting trigger, then Lights_Control_Room turns on.
+CO2_Lobby_1 makes VAV_Lobby_1 react=>CO2_Lobby_1:status:=:TRIGGERED=>VAV_Lobby_1:state:=:RESPONSE
+Sprinkler_Flow_Hallway_1 drives Alarm_Fire_Main=>Sprinkler_Flow_Hallway_1:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+If Window_Contact_Office_2D is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+Door_Ajar_Alarm_Main to Camera_Main_Entrance=>Door_Ajar_Alarm_Main:event:=:TRUE=>Camera_Main_Entrance:state:=:ACTIVE
+If Gas_Suppression_System enters its emergency active state, then Door_Lock_Server_Room moves to the linked fire-safety response.
+Alarm_Fire_Main drives Fire_Curtain_Lobby_1=>Alarm_Fire_Main:active_state:=:TRUE=>Fire_Curtain_Lobby_1:emergency_state:=:ACTIVE
+If Sprinkler_Flow_Office_1A detects a fire condition, then Alarm_Fire_Main activates.
+Janitor_Call_Button to Control_Room_Display=>Janitor_Call_Button:event:=:TRUE=>Control_Room_Display:state:=:ACTIVE
+Access_Control_Panel to Door_Lock_Main=>Access_Control_Panel:event:=:TRUE=>Door_Lock_Main:state:=:ACTIVE
+If Access_Control_Panel reports the configured access-control condition, then Alarm_Security_Global executes the linked access response.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Lobby_2 sets brightness to 25 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Exterior_Pathway_Lights sets brightness to 25 percent.
+Camera_Lobby_1 nudges Lights_Lobby_1=>Camera_Lobby_1:event:=:TRUE=>Lights_Lobby_1:state:=:ON
+If Alarm_Fire_Main is active, then Local_Siren moves to its emergency response state.
+If Time_Mode_Controller enters OFF_HOURS mode, then Cool_Building raises the cooling setpoint.
+If Water_Leak_Pantry_L2 reports the configured fault or emergency condition, then Main_Water_Valve_Lobby executes the linked mitigation action.
+Humidity_Server_Room makes Dehumidifier_Server_Room react=>Humidity_Server_Room:status:=:TRIGGERED=>Dehumidifier_Server_Room:state:=:RESPONSE
+Temp_Server_Room makes Server_Shutdown_Script react=>Temp_Server_Room:status:=:TRIGGERED=>Server_Shutdown_Script:state:=:RESPONSE
+If Smoke_Detector_Lobby_1 detects a fire condition, then Alarm_Fire_Main activates.
+If Alarm_Fire_Main is active, then Lights_Hallway_1 moves to its emergency response state.
+Lights_Lobby_1 relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Lobby_1:brightness:=:25
+Temp_Server_Room makes Dedicated_Cooling_System react=>Temp_Server_Room:status:=:TRIGGERED=>Dedicated_Cooling_System:state:=:RESPONSE
+If Emergency_Generator reports the configured fault or emergency condition, then Generator_Running executes the linked mitigation action.
+Elevator_Stuck to Control_Room_Display=>Elevator_Stuck:event:=:TRUE=>Control_Room_Display:state:=:ACTIVE
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_1B sets brightness to 90 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Lobby_1 sets brightness to 25 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Conf_2F sets brightness to 25 percent.
+If Door_Lock_Office_2D is unlocked by valid access, then Lights_Office_2D sets brightness to 100 percent.
+Door_Lock_Main to Camera_Main_Entrance=>Door_Lock_Main:event:=:TRUE=>Camera_Main_Entrance:state:=:ACTIVE
+Camera_Lobby_1 to Security_Alarm_Global=>Camera_Lobby_1:event:=:TRUE=>Security_Alarm_Global:state:=:ACTIVE
+Sprinkler_Flow_Lobby_1 drives Alarm_Fire_Main=>Sprinkler_Flow_Lobby_1:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+Wind_Speed adjusts All_Blinds_Conf_2F=>Wind_Speed:status:=:ACTIVE=>All_Blinds_Conf_2F:position:=:SAFE_PRESET
+Lights_Lobby_2 follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Lobby_2:brightness:=:90
+If Time_Mode_Controller enters WORK_HOURS mode during SUMMER, then Cool_Building activates cooling control.
+If Alarm_Fire_Main is active, then Fire_Doors_Hallway_1 moves to its emergency response state.
+Window_Contact_Conf_2E adjusts Blinds_Conf_2E=>Window_Contact_Conf_2E:status:=:ACTIVE=>Blinds_Conf_2E:position:=:SAFE_PRESET
+If Backup_Pump reports the configured fault or emergency condition, then Control_Room_Display executes the linked mitigation action.
+If Alarm_Fire_Main is active, then Access_Control_Doors moves to its emergency response state.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_2B sets brightness to 25 percent.
+Lights_Office_1B relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_1B:brightness:=:25
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Hallway_1 sets brightness to 25 percent.
+Smoke_Detector_Lobby_1 drives Alarm_Fire_Main=>Smoke_Detector_Lobby_1:active_state:=:TRUE=>Alarm_Fire_Main:emergency_state:=:ACTIVE
+Lights_Hallway_1 follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Hallway_1:brightness:=:90
+Alarm_Fire_Main drives Access_Control_Doors=>Alarm_Fire_Main:active_state:=:TRUE=>Access_Control_Doors:emergency_state:=:ACTIVE
+If Time_Mode_Controller enters OFF_HOURS mode, then Exterior_Canopy_Lights sets brightness to 25 percent.
+Lights_Lobby_2 relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Lobby_2:brightness:=:25
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_2A sets brightness to 25 percent.
+If Power_Main_Failure reports the configured fault or emergency condition, then Lights_Hallway_1 executes the linked mitigation action.
+Lights_Conf_2E follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Conf_2E:brightness:=:90
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Control_Room sets brightness to 90 percent.
+If Battery_Level reports the configured fault or emergency condition, then Control_Room_Display executes the linked mitigation action.
+If Time_Mode_Controller enters OFF_HOURS mode, then Heat_Building lowers the heating setpoint.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Conf_2E sets brightness to 25 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Conf_1C sets brightness to 25 percent.
+Lights_Conf_2F relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Conf_2F:brightness:=:25
+IF Outdoor_Temp < 5°C, THEN Heat_Building increases heating output for the Server Room support area.
+IF Temp_Server_Room temperature > 32°C for 3 minutes, THEN Alarm_ServerRoom_Overheat activates.
+If Humidity_Server_Room exceeds 60 percent relative humidity, then Dehumidifier_Server_Room turns on.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Main_Entrance sets brightness to 25 percent.
+Action_Valve drives Fire_Pump_Running=>Action_Valve:active_state:=:TRUE=>Fire_Pump_Running:emergency_state:=:ACTIVE
+Door_Lock_Server_Room to Camera_Control_Room=>Door_Lock_Server_Room:event:=:TRUE=>Camera_Control_Room:state:=:ACTIVE
+Lights_Conf_1C follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Conf_1C:brightness:=:90
+If Fuel_Level reports the configured fault or emergency condition, then Control_Room_Display executes the linked mitigation action.
+If Door_Lock_Office_2B is unlocked by valid access, then Lights_Office_2B sets brightness to 100 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_2C sets brightness to 25 percent.
+If Ambient_Light_Sensor_Exterior reports the configured lighting trigger, then Exterior_Pathway_Lights turns on.
+If Alarm_Fire_Main is active, then Mechanical_Room_Exhaust_Fan moves to its emergency response state.
+If Window_Sensor_Office_1A is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_2C sets brightness to 90 percent.
+If Wind_Speed indicates weather or window conditions requiring blind adjustment, then Automatic_Blinds_Lobby_1 sets position to the safe preset.
+Window_Contact_Office_1A open means minimum air=>Window_Contact_Office_1A:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Lights_Mechanical_Room follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Mechanical_Room:brightness:=:90
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_2B sets brightness to 90 percent.
+If Window_Contact_Office_2A is OPEN for more than 2 minutes during cooling mode, then Minimum_Airflow sets supply level to minimum.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_2D sets brightness to 90 percent.
+Lights_Office_1B follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Office_1B:brightness:=:90
+If Alarm_Fire_Main is active, then Lights_Lobby_1 moves to its emergency response state.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Hallway_1 sets brightness to 90 percent.
+If Humidity_Server_Room falls below 35 percent relative humidity, then Humidifier_Server_Room turns on.
+If Camera_Lobby_2 reports the configured lighting trigger, then Lights_Lobby_2 turns on.
+If Sprinkler_Flow_Server_Room detects a fire condition, then Alarm_Fire_Main activates.
+Window_Contact_Office_2C open means minimum air=>Window_Contact_Office_2C:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+If Power_Main_Failure reports the configured fault or emergency condition, then Lights_Hallway_2 executes the linked mitigation action.
+Ambient_Light nudges Lights_Lobby_1=>Ambient_Light:event:=:TRUE=>Lights_Lobby_1:state:=:ON
+Lights_Control_Room relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Control_Room:brightness:=:25
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Server_Room sets brightness to 25 percent.
+Camera_Lobby_2 to Alarm_Hallway_2=>Camera_Lobby_2:event:=:TRUE=>Alarm_Hallway_2:state:=:ACTIVE
+Security_Alarm_Global to Local_Siren=>Security_Alarm_Global:event:=:TRUE=>Local_Siren:state:=:ACTIVE
+Lights_Hallway_2 follows the morning profile=>Time_Mode_Controller:day_profile:=:WORK_HOURS=>Lights_Hallway_2:brightness:=:90
+Exterior_Canopy_Lights relaxes for after-hours mode=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Exterior_Canopy_Lights:brightness:=:25
+If Alarm_Fire_Main is active, then Fire_Curtain_Lobby_1 moves to its emergency response state.
+If Window_Contact_Conf_2F indicates weather or window conditions requiring blind adjustment, then Blinds_Conf_2F sets position to the safe preset.
+Alarm_Fire_Main drives Local_Siren=>Alarm_Fire_Main:active_state:=:TRUE=>Local_Siren:emergency_state:=:ACTIVE
+If Sprinkler_Flow_Hallway_1 detects a fire condition, then Alarm_Fire_Main activates.
+Gas_Suppression_System drives Door_Lock_Server_Room=>Gas_Suppression_System:active_state:=:TRUE=>Door_Lock_Server_Room:emergency_state:=:ACTIVE
+If Sprinkler_Flow_Office_2A detects a fire condition, then Alarm_Fire_Main activates.
+If Door_Lock_Server_Room is unlocked by valid access, then Lights_Server_Room sets brightness to 100 percent.
+If Sprinkler_Flow_Lobby_1 detects a fire condition, then Alarm_Fire_Main activates.
+If Alarm_Fire_Main is active, then Lights_Main_Entrance moves to its emergency response state.
+If CO2_Lobby_2 exceeds 900 ppm, then Fresh_Air_Damper opens to 80 percent.
+If Time_Mode_Controller enters OFF_HOURS mode, then Lights_Office_1B sets brightness to 25 percent.
+Window_Contact_Office_2B open means minimum air=>Window_Contact_Office_2B:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Office_2A sets brightness to 90 percent.
+If Time_Mode_Controller enters WORK_HOURS mode, then Lights_Hallway_2 sets brightness to 90 percent.
+IF Alarm_ServerRoom_Overheat is active, THEN Emergency_Response_Mode activates.
+IF Emergency_Response_Mode is active, THEN Door_Lock_Server_Room unlocks.
+IF Emergency_Response_Mode is active, THEN Dedicated_Cooling_System sets load to 100 percent.
+IF Smoke_Detector_Hallway_2 detects smoke, THEN Alarm_Fire_Main activates.
+IF Alarm_Fire_Main is active, THEN Elevator_Recall_Controller recalls elevators to Floor 1.
+IF Elevator_Recall_Controller enters FIRE_RECALL mode, THEN Elevator_Lobby_2 moves to Floor 1 and disables passenger calls.
+IF Alarm_Fire_Main is active, THEN Smoke_Control_Damper_Lobby_1 opens to 100 percent.
+IF Alarm_Fire_Main is active, THEN Stairwell_Pressurization_Fan turns on.
+IF Smoke_Control_Damper_Lobby_1 is open during cooling mode, THEN HVAC_AHU_Main stops supply fan.
+IF HVAC_AHU_Main reports smoke shutdown, THEN VAV_Lobby_2 sets damper position to 0 percent.
+IF Motion_Sensor_Hallway_2 detects motion after OFF_HOURS, THEN Lights_Hallway_2 sets brightness to 100 percent.
+IF Motion_Sensor_Hallway_2 detects motion after OFF_HOURS, THEN Camera_Lobby_2 starts recording.
+IF Motion_Sensor_Office_2C detects motion during OFF_HOURS, THEN Lights_Office_2C sets brightness to 80 percent.
+IF Camera_Lobby_2 detects intrusion while Access_Control_Panel is ARMED, THEN Security_Alarm_Global activates.
+IF Security_Alarm_Global is active, THEN Lights_Hallway_2 sets brightness to 100 percent.
+IF Security_Alarm_Global is active, THEN Elevator_Recall_Controller disables elevator calls.
+IF Badge_Reader_Server_Room denies access three times within 2 minutes, THEN Security_Alarm_Global activates.
+IF Badge_Reader_Server_Room grants access, THEN Door_Lock_Server_Room unlocks.
+IF Door_Lock_Server_Room unlocks during OFF_HOURS, THEN Camera_Control_Room starts recording.
+IF Occupancy_Conf_1C is unoccupied for 15 minutes, THEN Lights_Conf_1C sets brightness to 10 percent.
+IF Occupancy_Conf_1C is unoccupied for 15 minutes, THEN HVAC_Conf_1C enters ECO mode.
+IF Occupancy_Conf_2E detects occupancy during WORK_HOURS, THEN VAV_Conf_2E sets damper position to 65 percent.
+IF CO2_Lobby_2 exceeds 1000 ppm during WORK_HOURS, THEN VAV_Lobby_2 sets damper position to 80 percent.
+IF Smoke_Detector_Server_Room detects smoke, THEN Gas_Suppression_System activates.
+IF Gas_Suppression_System is active, THEN HVAC_AHU_Main stops supply fan.
+IF Panic_Button_Reception is pressed, THEN Security_Alarm_Main activates.
+IF Panic_Button_Reception is pressed, THEN Door_Lock_Main unlocks.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Lights_Main_Entrance sets brightness to 100 percent.
+Fire panel relays evacuation to elevators=>Fire_Command_Panel:mode:=:EVACUATION=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Hallway smoke opens relief path=>Smoke_Detector_Hallway_2:smoke_status:=:DETECTED=>Smoke_Control_Damper_Lobby_1:position:=:100
+Server smoke isolates ventilation=>Smoke_Detector_Server_Room:smoke_status:=:DETECTED=>HVAC_AHU_Main:supply_fan_status:=:OFF
+After-hours motion turns on the second-floor corridor lights=>Motion_Sensor_Hallway_2:motion_status:=:ACTIVE=>Lights_Hallway_2:brightness:=:100
+Denied server access escalates surveillance=>Badge_Reader_Server_Room:access_result:=:DENIED=>Camera_Control_Room:recording_status:=:ON
+Security alarm freezes elevator service=>Security_Alarm_Global:active:=:TRUE=>Elevator_Recall_Controller:service_state:=:DISABLED
+Lobby CO2 boosts outdoor air=>CO2_Lobby_2:co2_level:=:HIGH=>Fresh_Air_Damper:position:=:80
+Conference vacancy relaxes HVAC=>Occupancy_Conf_1C:occupancy_status:=:UNOCCUPIED=>HVAC_Conf_1C:mode:=:ECO
+Panic button lights the escape route=>Panic_Button_Reception:button_state:=:PRESSED=>Lights_Main_Entrance:brightness:=:100
+Fire recall broadcasts to control room=>Elevator_Recall_Controller:mode:=:FIRE_RECALL=>Control_Room_Display:display_mode:=:ALERT
+Main entrance badge grants lights=>Badge_Reader_Main_Entrance:access_result:=:GRANTED=>Lights_Main_Entrance:brightness:=:100
+IF Time_Mode_Controller enters CLEANING mode and Lobby_1 is scheduled for service, THEN Lights_Lobby_1 sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Lobby_1 sets brightness to 15 percent.
+IF Lights_Lobby_1 remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Lobby_2 is scheduled for service, THEN Lights_Lobby_2 sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Lobby_2 sets brightness to 15 percent.
+IF Lights_Lobby_2 remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Hallway_1 is scheduled for service, THEN Lights_Hallway_1 sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Hallway_1 sets brightness to 15 percent.
+IF Lights_Hallway_1 remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Hallway_2 is scheduled for service, THEN Lights_Hallway_2 sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Hallway_2 sets brightness to 15 percent.
+IF Lights_Hallway_2 remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_1A is scheduled for service, THEN Lights_Office_1A sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_1A sets brightness to 15 percent.
+IF Lights_Office_1A remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_1B is scheduled for service, THEN Lights_Office_1B sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_1B sets brightness to 15 percent.
+IF Lights_Office_1B remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_2A is scheduled for service, THEN Lights_Office_2A sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_2A sets brightness to 15 percent.
+IF Lights_Office_2A remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_2B is scheduled for service, THEN Lights_Office_2B sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_2B sets brightness to 15 percent.
+IF Lights_Office_2B remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_2C is scheduled for service, THEN Lights_Office_2C sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_2C sets brightness to 15 percent.
+IF Lights_Office_2C remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Office_2D is scheduled for service, THEN Lights_Office_2D sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Office_2D sets brightness to 15 percent.
+IF Lights_Office_2D remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and ConfRoom_1C is scheduled for service, THEN Lights_Conf_1C sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Conf_1C sets brightness to 15 percent.
+IF Lights_Conf_1C remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and ConfRoom_2E is scheduled for service, THEN Lights_Conf_2E sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Conf_2E sets brightness to 15 percent.
+IF Lights_Conf_2E remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and ConfRoom_2F is scheduled for service, THEN Lights_Conf_2F sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Conf_2F sets brightness to 15 percent.
+IF Lights_Conf_2F remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Server_Room is scheduled for service, THEN Lights_Server_Room sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Server_Room sets brightness to 15 percent.
+IF Lights_Server_Room remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Control_Room is scheduled for service, THEN Lights_Control_Room sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Control_Room sets brightness to 15 percent.
+IF Lights_Control_Room remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Time_Mode_Controller enters CLEANING mode and Mechanical_Room is scheduled for service, THEN Lights_Mechanical_Room sets brightness to 70 percent.
+IF Time_Mode_Controller enters NIGHT_SECURITY mode, THEN Lights_Mechanical_Room sets brightness to 15 percent.
+IF Lights_Mechanical_Room remains at 100 percent for more than 45 minutes during OFF_HOURS, THEN Control_Room_Display shows an energy alert.
+IF Smoke_Detector_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Smoke_Detector_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Smoke_Detector_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Smoke_Detector_Hallway_2 reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Smoke_Detector_Hallway_2 reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Smoke_Detector_Hallway_2 reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Smoke_Detector_Server_Room reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Smoke_Detector_Server_Room reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Smoke_Detector_Server_Room reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Sprinkler_Flow_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Sprinkler_Flow_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Sprinkler_Flow_Lobby_1 reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Sprinkler_Flow_Hallway_1 reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Sprinkler_Flow_Hallway_1 reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Sprinkler_Flow_Hallway_1 reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Sprinkler_Flow_Office_1A reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Sprinkler_Flow_Office_1A reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Sprinkler_Flow_Office_1A reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Sprinkler_Flow_Office_2A reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Sprinkler_Flow_Office_2A reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Sprinkler_Flow_Office_2A reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Sprinkler_Flow_Server_Room reports sustained fire evidence for 30 seconds, THEN Fire_Command_Panel enters EVACUATION mode.
+IF Sprinkler_Flow_Server_Room reports sustained fire evidence for 30 seconds, THEN Alarm_Fire_Main activates.
+IF Sprinkler_Flow_Server_Room reports sustained fire evidence for 30 seconds, THEN Control_Room_Display shows the fire source location.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Door_Lock_Main moves to emergency egress state.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Door_Lock_Server_Room moves to emergency egress state.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Access_Control_Doors moves to emergency egress state.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Emergency_Exit_Door_L2 moves to emergency egress state.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Lights_Hallway_1 sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Lights_Hallway_2 sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Lights_Lobby_1 sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Lights_Lobby_2 sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Exterior_Pathway_Lights sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Exterior_Canopy_Lights sets brightness to 100 percent.
+IF Fire_Command_Panel enters EVACUATION mode, THEN HVAC_AHU_Main executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN HVAC_Chiller executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN VAV_Lobby_1 executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN VAV_Lobby_2 executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN VAV_Hallway_1 executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Fresh_Air_Damper executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Smoke_Control_Damper_Lobby_1 executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Stairwell_Pressurization_Fan executes smoke-control response.
+IF Fire_Command_Panel enters EVACUATION mode, THEN Mechanical_Room_Exhaust_Fan executes smoke-control response.
+IF Camera_Main_Entrance reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Camera_Main_Entrance reports abnormal access during OFF_HOURS, THEN Door_Lock_Main moves to secure response state.
+IF Camera_Main_Entrance reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Camera_Lobby_1 reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Camera_Lobby_1 reports abnormal access during OFF_HOURS, THEN Door_Lock_Main moves to secure response state.
+IF Camera_Lobby_1 reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Camera_Lobby_2 reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Camera_Lobby_2 reports abnormal access during OFF_HOURS, THEN Emergency_Exit_Door_L2 moves to secure response state.
+IF Camera_Lobby_2 reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Camera_Hallway_1 reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Camera_Hallway_1 reports abnormal access during OFF_HOURS, THEN Fire_Doors_Hallway_1 moves to secure response state.
+IF Camera_Hallway_1 reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Camera_Control_Room reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Camera_Control_Room reports abnormal access during OFF_HOURS, THEN Door_Lock_Server_Room moves to secure response state.
+IF Camera_Control_Room reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Badge_Reader_Main_Entrance reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Badge_Reader_Main_Entrance reports abnormal access during OFF_HOURS, THEN Door_Lock_Main moves to secure response state.
+IF Badge_Reader_Main_Entrance reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Badge_Reader_Server_Room reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Badge_Reader_Server_Room reports abnormal access during OFF_HOURS, THEN Door_Lock_Server_Room moves to secure response state.
+IF Badge_Reader_Server_Room reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Door_Ajar_Alarm_Main reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Door_Ajar_Alarm_Main reports abnormal access during OFF_HOURS, THEN Camera_Main_Entrance moves to secure response state.
+IF Door_Ajar_Alarm_Main reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Panic_Button_Reception reports abnormal access during OFF_HOURS, THEN Security_Alarm_Global activates.
+IF Panic_Button_Reception reports abnormal access during OFF_HOURS, THEN Security_Alarm_Main moves to secure response state.
+IF Panic_Button_Reception reports abnormal access during OFF_HOURS, THEN Control_Room_Display shows a security alert.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Siren_Lobby_1 executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Local_Siren executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Lights_Main_Entrance executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Lights_Hallway_1 executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Lights_Hallway_2 executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Camera_Main_Entrance executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Camera_Lobby_2 executes the linked security response.
+IF Security_Alarm_Global is active during OFF_HOURS, THEN Elevator_Recall_Controller executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Siren_Lobby_1 executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Local_Siren executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Lights_Main_Entrance executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Lights_Hallway_1 executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Lights_Hallway_2 executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Camera_Main_Entrance executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Camera_Lobby_2 executes the linked security response.
+IF Security_Alarm_Main is active during OFF_HOURS, THEN Elevator_Recall_Controller executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Siren_Lobby_1 executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Local_Siren executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Lights_Main_Entrance executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Lights_Hallway_1 executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Lights_Hallway_2 executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Camera_Main_Entrance executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Camera_Lobby_2 executes the linked security response.
+IF Alarm_Security_Global is active during OFF_HOURS, THEN Elevator_Recall_Controller executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Siren_Lobby_1 executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Local_Siren executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Lights_Main_Entrance executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Lights_Hallway_1 executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Lights_Hallway_2 executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Camera_Main_Entrance executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Camera_Lobby_2 executes the linked security response.
+IF Alarm_Hallway_2 is active during OFF_HOURS, THEN Elevator_Recall_Controller executes the linked security response.
+IF CO2_Lobby_1 indicates high CO2 demand during WORK_HOURS, THEN VAV_Lobby_1 increases response level.
+IF CO2_Lobby_1 indicates high CO2 demand during WORK_HOURS, THEN Fresh_Air_Damper executes supporting HVAC response.
+IF CO2_Lobby_1 returns to normal for 10 minutes, THEN VAV_Lobby_1 returns to normal operating level.
+IF CO2_Lobby_2 indicates high CO2 demand during WORK_HOURS, THEN VAV_Lobby_2 increases response level.
+IF CO2_Lobby_2 indicates high CO2 demand during WORK_HOURS, THEN Fresh_Air_Damper executes supporting HVAC response.
+IF CO2_Lobby_2 returns to normal for 10 minutes, THEN VAV_Lobby_2 returns to normal operating level.
+IF Occupancy_Conf_1C indicates high occupancy demand during WORK_HOURS, THEN VAV_Conf_1C increases response level.
+IF Occupancy_Conf_1C indicates high occupancy demand during WORK_HOURS, THEN HVAC_Conf_1C executes supporting HVAC response.
+IF Occupancy_Conf_1C returns to normal for 10 minutes, THEN VAV_Conf_1C returns to normal operating level.
+IF Occupancy_Conf_2E indicates high occupancy demand during WORK_HOURS, THEN VAV_Conf_2E increases response level.
+IF Occupancy_Conf_2E indicates high occupancy demand during WORK_HOURS, THEN Fresh_Air_Damper executes supporting HVAC response.
+IF Occupancy_Conf_2E returns to normal for 10 minutes, THEN VAV_Conf_2E returns to normal operating level.
+IF Temp_Server_Room indicates high temperature demand during WORK_HOURS, THEN Dedicated_Cooling_System increases response level.
+IF Temp_Server_Room indicates high temperature demand during WORK_HOURS, THEN HVAC_AHU_Main executes supporting HVAC response.
+IF Temp_Server_Room returns to normal for 10 minutes, THEN Dedicated_Cooling_System returns to normal operating level.
+IF Humidity_Server_Room indicates high humidity demand during WORK_HOURS, THEN Dehumidifier_Server_Room increases response level.
+IF Humidity_Server_Room indicates high humidity demand during WORK_HOURS, THEN Humidifier_Server_Room executes supporting HVAC response.
+IF Humidity_Server_Room returns to normal for 10 minutes, THEN Dehumidifier_Server_Room returns to normal operating level.
+IF Window_Contact_Office_1A remains OPEN while HVAC_AHU_Main is cooling, THEN HVAC_AHU_Main reduces supply airflow.
+IF Window_Contact_Office_1A remains OPEN during rain, THEN Control_Room_Display shows a weather protection alert.
+Smoke_Detector_Lobby_1 smoke drives evacuation lighting=>Smoke_Detector_Lobby_1:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Smoke_Detector_Lobby_1 fire signal recalls elevators=>Smoke_Detector_Lobby_1:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Smoke_Detector_Lobby_1 fire signal opens egress doors=>Smoke_Detector_Lobby_1:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Smoke_Detector_Hallway_2 smoke drives evacuation lighting=>Smoke_Detector_Hallway_2:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Smoke_Detector_Hallway_2 fire signal recalls elevators=>Smoke_Detector_Hallway_2:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Smoke_Detector_Hallway_2 fire signal opens egress doors=>Smoke_Detector_Hallway_2:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Smoke_Detector_Server_Room smoke drives evacuation lighting=>Smoke_Detector_Server_Room:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Smoke_Detector_Server_Room fire signal recalls elevators=>Smoke_Detector_Server_Room:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Smoke_Detector_Server_Room fire signal opens egress doors=>Smoke_Detector_Server_Room:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Sprinkler_Flow_Lobby_1 smoke drives evacuation lighting=>Sprinkler_Flow_Lobby_1:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Sprinkler_Flow_Lobby_1 fire signal recalls elevators=>Sprinkler_Flow_Lobby_1:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Sprinkler_Flow_Lobby_1 fire signal opens egress doors=>Sprinkler_Flow_Lobby_1:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Sprinkler_Flow_Hallway_1 smoke drives evacuation lighting=>Sprinkler_Flow_Hallway_1:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Sprinkler_Flow_Hallway_1 fire signal recalls elevators=>Sprinkler_Flow_Hallway_1:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Sprinkler_Flow_Hallway_1 fire signal opens egress doors=>Sprinkler_Flow_Hallway_1:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Sprinkler_Flow_Office_1A smoke drives evacuation lighting=>Sprinkler_Flow_Office_1A:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Sprinkler_Flow_Office_1A fire signal recalls elevators=>Sprinkler_Flow_Office_1A:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Sprinkler_Flow_Office_1A fire signal opens egress doors=>Sprinkler_Flow_Office_1A:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Sprinkler_Flow_Office_2A smoke drives evacuation lighting=>Sprinkler_Flow_Office_2A:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Sprinkler_Flow_Office_2A fire signal recalls elevators=>Sprinkler_Flow_Office_2A:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Sprinkler_Flow_Office_2A fire signal opens egress doors=>Sprinkler_Flow_Office_2A:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Sprinkler_Flow_Server_Room smoke drives evacuation lighting=>Sprinkler_Flow_Server_Room:event:=:TRUE=>Lights_Hallway_1:brightness:=:100
+Sprinkler_Flow_Server_Room fire signal recalls elevators=>Sprinkler_Flow_Server_Room:event:=:TRUE=>Elevator_Recall_Controller:mode:=:FIRE_RECALL
+Sprinkler_Flow_Server_Room fire signal opens egress doors=>Sprinkler_Flow_Server_Room:event:=:TRUE=>Access_Control_Doors:group_lock_status:=:UNLOCKED
+Lobby_1 night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Lobby_1:brightness:=:15
+Lobby_1 cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Lobby_1:brightness:=:70
+Lobby_2 night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Lobby_2:brightness:=:15
+Lobby_2 cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Lobby_2:brightness:=:70
+Hallway_1 night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Hallway_1:brightness:=:15
+Hallway_1 cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Hallway_1:brightness:=:70
+Hallway_2 night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Hallway_2:brightness:=:15
+Hallway_2 cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Hallway_2:brightness:=:70
+Office_1A night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_1A:brightness:=:15
+Office_1A cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_1A:brightness:=:70
+Office_1B night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_1B:brightness:=:15
+Office_1B cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_1B:brightness:=:70
+Office_2A night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_2A:brightness:=:15
+Office_2A cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_2A:brightness:=:70
+Office_2B night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_2B:brightness:=:15
+Office_2B cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_2B:brightness:=:70
+Office_2C night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_2C:brightness:=:15
+Office_2C cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_2C:brightness:=:70
+Office_2D night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Office_2D:brightness:=:15
+Office_2D cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Office_2D:brightness:=:70
+ConfRoom_1C night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Conf_1C:brightness:=:15
+ConfRoom_1C cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Conf_1C:brightness:=:70
+ConfRoom_2E night sweep dims local light=>Time_Mode_Controller:day_profile:=:OFF_HOURS=>Lights_Conf_2E:brightness:=:15
+ConfRoom_2E cleaning profile raises local light=>Time_Mode_Controller:day_profile:=:CLEANING=>Lights_Conf_2E:brightness:=:70
+Camera_Main_Entrance motion escalates global security=>Camera_Main_Entrance:motion_detected:=:TRUE=>Security_Alarm_Global:active:=:TRUE
+Camera_Main_Entrance records after alarm=>Security_Alarm_Global:active:=:TRUE=>Camera_Main_Entrance:recording_status:=:ON
+Camera_Lobby_1 motion escalates global security=>Camera_Lobby_1:motion_detected:=:TRUE=>Security_Alarm_Global:active:=:TRUE
+Camera_Lobby_1 records after alarm=>Security_Alarm_Global:active:=:TRUE=>Camera_Lobby_1:recording_status:=:ON
+Camera_Lobby_2 motion escalates global security=>Camera_Lobby_2:motion_detected:=:TRUE=>Security_Alarm_Global:active:=:TRUE
+Camera_Lobby_2 records after alarm=>Security_Alarm_Global:active:=:TRUE=>Camera_Lobby_2:recording_status:=:ON
+Camera_Hallway_1 motion escalates global security=>Camera_Hallway_1:motion_detected:=:TRUE=>Security_Alarm_Global:active:=:TRUE
+Camera_Hallway_1 records after alarm=>Security_Alarm_Global:active:=:TRUE=>Camera_Hallway_1:recording_status:=:ON
+Camera_Control_Room motion escalates global security=>Camera_Control_Room:motion_detected:=:TRUE=>Security_Alarm_Global:active:=:TRUE
+Camera_Control_Room records after alarm=>Security_Alarm_Global:active:=:TRUE=>Camera_Control_Room:recording_status:=:ON
+Door_Lock_Main unlock grants local welcome light=>Door_Lock_Main:lock_status:=:UNLOCKED=>Lights_Main_Entrance:brightness:=:100
+Door_Lock_Main forced event raises alarm=>Door_Lock_Main:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_1A unlock grants local welcome light=>Door_Lock_Office_1A:lock_status:=:UNLOCKED=>Lights_Office_1A:brightness:=:100
+Door_Lock_Office_1A forced event raises alarm=>Door_Lock_Office_1A:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_1B unlock grants local welcome light=>Door_Lock_Office_1B:lock_status:=:UNLOCKED=>Lights_Office_1B:brightness:=:100
+Door_Lock_Office_1B forced event raises alarm=>Door_Lock_Office_1B:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_2A unlock grants local welcome light=>Door_Lock_Office_2A:lock_status:=:UNLOCKED=>Lights_Office_2A:brightness:=:100
+Door_Lock_Office_2A forced event raises alarm=>Door_Lock_Office_2A:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_2B unlock grants local welcome light=>Door_Lock_Office_2B:lock_status:=:UNLOCKED=>Lights_Office_2B:brightness:=:100
+Door_Lock_Office_2B forced event raises alarm=>Door_Lock_Office_2B:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_2C unlock grants local welcome light=>Door_Lock_Office_2C:lock_status:=:UNLOCKED=>Lights_Office_2C:brightness:=:100
+Door_Lock_Office_2C forced event raises alarm=>Door_Lock_Office_2C:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Office_2D unlock grants local welcome light=>Door_Lock_Office_2D:lock_status:=:UNLOCKED=>Lights_Office_2D:brightness:=:100
+Door_Lock_Office_2D forced event raises alarm=>Door_Lock_Office_2D:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+Door_Lock_Server_Room unlock grants local welcome light=>Door_Lock_Server_Room:lock_status:=:UNLOCKED=>Lights_Server_Room:brightness:=:100
+Door_Lock_Server_Room forced event raises alarm=>Door_Lock_Server_Room:door_alarm_status:=:FORCED_OPEN=>Security_Alarm_Global:active:=:TRUE
+CO2_Lobby_1 high value opens VAV=>CO2_Lobby_1:co2_level:=:HIGH=>VAV_Lobby_1:damper_position:=:80
+CO2_Lobby_1 normal value restores VAV=>CO2_Lobby_1:co2_level:=:NORMAL=>VAV_Lobby_1:damper_position:=:45
+CO2_Lobby_1 high value opens fresh air=>CO2_Lobby_1:co2_level:=:HIGH=>Fresh_Air_Damper:position:=:80
+CO2_Lobby_2 high value opens VAV=>CO2_Lobby_2:co2_level:=:HIGH=>VAV_Lobby_2:damper_position:=:80
+CO2_Lobby_2 normal value restores VAV=>CO2_Lobby_2:co2_level:=:NORMAL=>VAV_Lobby_2:damper_position:=:45
+CO2_Lobby_2 high value opens fresh air=>CO2_Lobby_2:co2_level:=:HIGH=>Fresh_Air_Damper:position:=:80
+Window_Contact_Office_1A open trims airflow=>Window_Contact_Office_1A:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_1A rain alert notifies control=>Window_Contact_Office_1A:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Office_1B open trims airflow=>Window_Contact_Office_1B:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_1B rain alert notifies control=>Window_Contact_Office_1B:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Office_2A open trims airflow=>Window_Contact_Office_2A:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_2A rain alert notifies control=>Window_Contact_Office_2A:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Office_2B open trims airflow=>Window_Contact_Office_2B:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_2B rain alert notifies control=>Window_Contact_Office_2B:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Office_2C open trims airflow=>Window_Contact_Office_2C:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_2C rain alert notifies control=>Window_Contact_Office_2C:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Office_2D open trims airflow=>Window_Contact_Office_2D:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Office_2D rain alert notifies control=>Window_Contact_Office_2D:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Conf_2E open trims airflow=>Window_Contact_Conf_2E:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Conf_2E rain alert notifies control=>Window_Contact_Conf_2E:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Window_Contact_Conf_2F open trims airflow=>Window_Contact_Conf_2F:contact_status:=:OPEN=>Minimum_Airflow:supply_level:=:MINIMUM
+Window_Contact_Conf_2F rain alert notifies control=>Window_Contact_Conf_2F:contact_status:=:OPEN=>Control_Room_Display:display_mode:=:ALERT
+Power_Main_Failure fault propagates to Emergency_Generator=>Power_Main_Failure:fault_status:=:ACTIVE=>Emergency_Generator:state:=:RESPONSE
+Emergency_Generator fault propagates to Generator_Running=>Emergency_Generator:fault_status:=:ACTIVE=>Generator_Running:state:=:RESPONSE
+UPS_Battery fault propagates to Server_Shutdown_Script=>UPS_Battery:fault_status:=:ACTIVE=>Server_Shutdown_Script:state:=:RESPONSE
+Battery_Status fault propagates to Control_Room_Display=>Battery_Status:fault_status:=:ACTIVE=>Control_Room_Display:state:=:RESPONSE
+Fuel_Level fault propagates to Control_Room_Display=>Fuel_Level:fault_status:=:ACTIVE=>Control_Room_Display:state:=:RESPONSE
